@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faculty Leave AI - Viva Preparation & Pitch Master Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: counter(page);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    line-height: 1.5;
+    font-size: 9.8pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* HEADER & BANNER */
+  .header-card {
+    border: 1.5pt solid #1e3a8a;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+
+  .uni-title {
+    font-size: 11pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    letter-spacing: 0.04em;
+    margin: 0 0 4px 0;
+  }
+
+  .dept-sub {
+    font-size: 8.5pt;
+    color: #475569;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+  }
+
+  .main-heading {
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 4px 0 10px 0;
+    line-height: 1.25;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 8.5pt;
+  }
+
+  .meta-col strong {
+    color: #1e3a8a;
+  }
+
+  /* SECTION STYLING */
+  h2 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    border-bottom: 1.5pt solid #2563eb;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 12px 0 6px 0;
+  }
+
+  /* SPEECH BUBBLES / PITCH CARDS */
+  .pitch-box {
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    page-break-inside: avoid;
+    font-size: 9.3pt;
+  }
+
+  .partner-1-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-top: 1px solid #dbeafe;
+    border-right: 1px solid #dbeafe;
+    border-bottom: 1px solid #dbeafe;
+  }
+
+  .partner-2-box {
+    background: #fdf4ff;
+    border-left: 4px solid #c026d3;
+    border-top: 1px solid #fae8ff;
+    border-right: 1px solid #fae8ff;
+    border-bottom: 1px solid #fae8ff;
+  }
+
+  .pitch-badge {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .p1-badge {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .p2-badge {
+    background: #c026d3;
+    color: #ffffff;
+  }
+
+  .dialogue-text {
+    font-style: italic;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.7pt;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 10px;
+    border: 1px solid #1e3a8a;
+  }
+
+  td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  /* QA CARDS */
+  .qa-card {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    page-break-inside: avoid;
+  }
+
+  .q-title {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 9.3pt;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .q-speaker {
+    display: inline-block;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+
+  .speaker-het {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+  }
+
+  .speaker-riya {
+    background: #fae8ff;
+    color: #a21caf;
+    border: 1px solid #f0abfc;
+  }
+
+  .a-body {
+    color: #334155;
+    font-size: 8.9pt;
+    line-height: 1.42;
+  }
+
+  .a-body strong {
+    color: #0f172a;
+  }
+
+  /* DEMO PLAYBOOK */
+  .demo-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    page-break-inside: avoid;
+  }
+
+  .step-num {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 800;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5pt;
+    flex-shrink: 0;
+  }
+
+  .step-content {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 8.8pt;
+  }
+
+  .step-title {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 2px;
+  }
+
+  .pill {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 8pt;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+  .tag-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .tag-red { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .tag-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+</style>
+</head>
+<body>
+
+<!-- HEADER BLOCK -->
+<div class="header-card">
+  <div class="uni-title">Dharmsinh Desai University · Faculty of Technology</div>
+  <div class="dept-sub">Department of Information Technology | B.Tech. Semester–VII Project–II Viva Examination</div>
+  <div class="main-heading">FACULTY LEAVE AI: Automated Leave Arrangement & Timetable Verification System</div>
+  
+  <div class="meta-grid">
+    <div class="meta-col">
+      <div><strong>Student Author 1:</strong> Het Patel (Roll No: IT155 | ID: 24ITUOS910)</div>
+      <div><strong>Student Author 2:</strong> Riya Trivedi (Roll No: IT081 | ID: 23ECUOG183)</div>
+    </div>
+    <div class="meta-col">
+      <div><strong>Project Guide:</strong> Prof. Dr. Harshadkumar B. Prajapati (Professor, IT)</div>
+      <div><strong>Head of Department:</strong> Prof. Dr. Vipul K. Dabhi (Professor & HOD, IT)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: PITCH -->
+<h2>1. The Two-Partner Viva Pitch (2 Minutes Total)</h2>
+
+<div class="pitch-box partner-1-box">
+  <div class="pitch-badge p1-badge">PARTNER 1: Het Patel (0:00 – 0:45) — The Problem & Vision</div>
+  <div class="dialogue-text">
+    "Respected Examiners and Faculty Members, good morning. In higher educational departments like ours, faculty leave workflows continue to rely on physical paper slips filled out by hand. However, this manual paper process suffers from critical operational vulnerabilities: <strong>substitute teacher schedule overlaps</strong> where an assigned colleague is already engaged in another lecture, <strong>classroom double-bookings</strong>, <strong>unrecognized course codes</strong>, and <strong>delayed notifications</strong> leading to unmonitored classrooms.<br><br>
+    To resolve this, we engineered <strong>Faculty Leave AI</strong> — an intelligent, vision-driven platform that ingests handwritten leave sheets, cross-verifies every slot against the active departmental master timetable to eliminate conflicts, and dispatches automated personalized notifications to substitutes."
+  </div>
+</div>
+
+<div class="pitch-box partner-2-box">
+  <div class="pitch-badge p2-badge">PARTNER 2: Riya Trivedi (0:45 – 1:30) — The AI/Vision Innovation</div>
+  <div class="dialogue-text">
+    "Thank you, Het. To solve this computationally, we developed a 4-tier pipeline combining Deep Learning, Computer Vision, and Constraint Verification:<br>
+    <strong>1. Vision Preprocessing:</strong> Our pipeline applies Deskewing and Morphological Grid Contour Filtering in OpenCV with orthogonal kernels to slice rows, coupled with Ink-Ratio Density filtering to eliminate blank lines.<br>
+    <strong>2. Transformer OCR:</strong> For cursive handwriting, we integrated <strong>Microsoft's TrOCR</strong> enhanced with <strong>CLAHE (Adaptive Contrast Equalization)</strong> to transcribe faint ballpoint pen ink.<br>
+    <strong>3. Fuzzy Matcher:</strong> Extracted acronyms are fed into a <strong>RapidFuzz Levenshtein</strong> matcher to resolve teacher initials (like <em>SRS</em> to Prof. Sandeep Suthar) against our master staff repository.<br>
+    <strong>4. Discrepancy Engine:</strong> The system verifies each row against the semester timetable in real time, catching clashes, self-substitutions, and room conflicts with visual warning cards."
+  </div>
+</div>
+
+<div class="pitch-box partner-1-box">
+  <div class="pitch-badge p1-badge">PARTNER 1: Het Patel (1:30 – 2:00) — Architecture & Live Demo Handoff</div>
+  <div class="dialogue-text">
+    "On the engineering side, our solution is powered by <strong>FastAPI</strong>, transactional <strong>SQLite WAL persistence</strong>, and a reactive <strong>React/Vite SPA</strong>. It includes an HOD Audit Dashboard, individual faculty teaching desks, an independent multi-faculty authentication module with instant recovery simulation, and real-time notification brokers. With your permission, we would now like to demonstrate the live system with an actual scanned departmental leave form."
+  </div>
+</div>
+
+<!-- SECTION 2: SYSTEM ARCHITECTURE -->
+<h2>2. Technical Architecture & Component Flow</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Layer / Phase</th>
+      <th style="width: 38%;">Core Technology & Python Modules</th>
+      <th style="width: 40%;">Exact Operational Function</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Vision Ingestion</strong></td>
+      <td>OpenCV, <code>page_normalize.py</code>, <code>table_detect.py</code>, <code>detect_filled_rows.py</code></td>
+      <td>Grayscale normalization, morphological grid line detection `(W/30, 1)`, row bounding box slicing, ink-density ratio thresholding (&tau; &ge; 0.015).</td>
+    </tr>
+    <tr>
+      <td><strong>2. Text Recognition</strong></td>
+      <td>Microsoft TrOCR, PyTorch, CLAHE, <code>ocr_fields.py</code>, <code>subject_ocr.py</code></td>
+      <td>Vision-Encoder-Decoder transcription on cropped cell snippets; 2-pass CLAHE contrast enhancement for faint ballpoint cursive ink.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Fuzzy Resolution</strong></td>
+      <td>RapidFuzz, <code>staff_matcher.py</code>, <code>academic_matcher.py</code>, <code>field_parser.py</code></td>
+      <td>Levenshtein similarity to resolve teacher abbreviations (`HBP`, `SRS`, `VKD`, `DCV`) and subjects (`WT`, `SE`, `CN`, `DBMS`) against official catalogs.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Discrepancy Engine</strong></td>
+      <td><code>timetable_parser.py</code>, <code>timetable_validator.py</code>, Master Timetable (Sem 3, 5, 7)</td>
+      <td>Cross-references active schedule slots: flags substitute clashes, self-substitutions, abnormal durations (>1h lecture), and room conflicts.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Action & Delivery</strong></td>
+      <td>FastAPI, <code>grouped_email.py</code>, React Single Page App, SQLite WAL</td>
+      <td>Interactive human-in-the-loop review desk, live in-app notifications with 1-click accept, automated formal email memo generation.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SECTION 3: ROLE DIVISION -->
+<h2>3. Team Role Allocation (Who Leads Which Domain)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%;">Topic / Question Domain</th>
+      <th style="width: 35%;">Primary Spokesperson</th>
+      <th style="width: 35%;">Key Technical Concepts to Highlight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Problem Context & Academic Use Case</strong></td>
+      <td><span class="q-speaker speaker-het">Het Patel</span></td>
+      <td>Physical paper workflow bottleneck, human scheduling errors, administrative delay, academic continuity.</td>
+    </tr>
+    <tr>
+      <td><strong>Image Preprocessing & Table Detection</strong></td>
+      <td><span class="q-speaker speaker-riya">Riya Trivedi</span></td>
+      <td>OpenCV orthogonal kernels, morphological line masks, bounding box coordinates, ink-ratio density thresholding.</td>
+    </tr>
+    <tr>
+      <td><strong>Deep Learning & Transformer OCR</strong></td>
+      <td><span class="q-speaker speaker-riya">Riya Trivedi</span></td>
+      <td>Vision-Encoder-Decoder (TrOCR), CLAHE contrast equalization, token generation, CER and WER benchmarks.</td>
+    </tr>
+    <tr>
+      <td><strong>Fuzzy Text & Master Data Matching</strong></td>
+      <td><span class="q-speaker speaker-riya">Riya Trivedi</span></td>
+      <td>RapidFuzz Levenshtein distance, confidence scoring, department staff dictionary mapping (`SRS` &rarr; Prof. Sandeep Suthar).</td>
+    </tr>
+    <tr>
+      <td><strong>Timetable Verification & Clash Logic</strong></td>
+      <td><span class="q-speaker speaker-het">Het Patel</span></td>
+      <td>`(Day, Slot, Sem, Div)` indexing, concurrent teacher engagement detection, self-substitution traps, room collisions.</td>
+    </tr>
+    <tr>
+      <td><strong>Backend APIs, DB & Full-Stack Flow</strong></td>
+      <td><span class="q-speaker speaker-het">Het Patel</span></td>
+      <td>FastAPI asynchronous handlers, SQLAlchemy models, SQLite WAL mode, REST JSON payloads.</td>
+    </tr>
+    <tr>
+      <td><strong>Faculty Auth & Independent Reset</strong></td>
+      <td><span class="q-speaker speaker-het">Het Patel</span></td>
+      <td>Institutional email isolation, per-faculty independent passwords, 15-minute OTP cryptographic simulation badge.</td>
+    </tr>
+    <tr>
+      <td><strong>Frontend UI/UX & Review Desk</strong></td>
+      <td><span class="q-speaker speaker-riya">Riya Trivedi</span></td>
+      <td>React components, side-by-side cropped RoI preview, inline dispute editing, responsive notification toast.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 4: TOP 10 VIVA QUESTIONS -->
+<h2>4. Top 10 Viva Questions & Winning Model Answers</h2>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 1. Why not just ask faculty members to use Google Forms or an ERP web portal?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> In academic institutions, professors often have sudden emergency leave, unscheduled exam duty, or short notices where logging into a complex ERP portal and manually cross-checking who is free across multiple semester timetables is time-consuming. Paper slips in staff rooms remain the fastest physical hand-off. Our solution does not force professors to change their physical habits; rather, it digitizes their paper application instantly and applies AI-driven verification that no standard Google Form can perform.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-riya">Riya</span> 2. How does the system slice table rows and ignore blank rows?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> We use OpenCV morphological operations in <code>table_detect.py</code>. We generate horizontal <code>(W/30, 1)</code> and vertical <code>(1, H/30)</code> kernel structuring elements to isolate table lines and identify cell bounding boxes. To eliminate empty rows, <code>detect_filled_rows.py</code> computes the <strong>Ink-Ratio Density</strong> (ratio of dark foreground pixels to total cell area). If the ink ratio is below our empirically tuned threshold (&tau; &lt; 0.015), the row is discarded, eliminating hallucinated OCR readings on blank paper lines.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-riya">Riya</span> 3. What if a professor's handwriting is cursive or faint?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> We address this with a multi-stage defense: First, <strong>CLAHE (Contrast Limited Adaptive Histogram Equalization)</strong> enhances faint ink against paper fibers without amplifying background noise. Second, <strong>Microsoft TrOCR</strong> employs a Vision Transformer (ViT) encoder that captures overall stroke context rather than individual character slicing. Third, <strong>RapidFuzz</strong> applies Levenshtein similarity against our department master directory so that even minor OCR errors (e.g. reading 'SR5' for 'SRS') cleanly resolve to Prof. Sandeep Suthar with high confidence.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 4. How does the Timetable Discrepancy Engine detect a clash?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> The backend indexes the official DDU Information Technology department timetable by <code>(Day, TimeSlot, Semester, Division)</code>. For each extracted row, the engine queries: <em>"Is the designated substitute faculty already assigned to teach ANY other division or lab in this exact time window?"</em> If true, it attaches a <span class="badge-tag tag-red">CONCURRENT CLASH</span> warning. It also flags self-substitutions, abnormal lecture hours (&gt;1 hr for lecture or &gt;2 hrs for lab), and room allocation conflicts.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 5. How is multi-faculty security and password independence guaranteed?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> Every faculty profile is isolated in the SQLite <code>faculty_credentials</code> table by their institutional email (<code>email.strip().lower()</code>). There are zero shared credentials. When Prof. Sandeep Suthar updates his password, only his specific record in SQLite and his entry in browser local storage are modified. The accounts of Dr. Harshad Prajapati, Dr. Vipul Dabhi, and other colleagues remain completely untouched.
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 6. Why is the OTP shown on-screen during Forgot Password instead of sending an email?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> In production, this module hooks into the university SMTP server. However, for an academic viva evaluation and offline campus testing, real SMTP dispatch introduces external network latency, university firewall blocks on port 587, and dependency on accessing private faculty inboxes. Our system generates a real 15-minute expiring cryptographic OTP in SQLite and surfaces a <strong>Demo OTP auto-fill badge</strong> directly in the modal, enabling instant verification during presentations without delays.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 7. What database did you select and why?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> We selected <strong>SQLite with SQLAlchemy ORM running in WAL (Write-Ahead Logging) mode</strong>. SQLite is lightweight, serverless, and ACID-compliant. WAL mode allows concurrent read operations while background write transactions are executing, making it optimal for an on-premise departmental intranet platform running OCR jobs.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-riya">Riya</span> 8. What happens if the AI extracts a wrong teacher or subject?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> We enforce a <strong>Human-in-the-Loop</strong> architecture. The system never commits unverified data. At the Review Desk (<code>/forms/:id</code>), the user is presented with the original cropped cell image snippet alongside interactive dropdowns. If the AI confidence is ambiguous or if an applicant wants to change the substitute, they can modify the field with one click, and the timetable clash validator re-evaluates the schedule in real time.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-riya">Riya</span> 9. What are the limitations of the current implementation?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> 1. Severely torn or physically skewed forms with broken table boundaries may require manual cell adjustment. 2. The master timetable currently models the Department of Information Technology; campus-wide deployment requires ingesting cross-departmental elective matrices. 3. Extreme cursive handwriting requires visual confirmation on the review desk.
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="q-title"><span class="q-speaker speaker-het">Het</span> 10. What is your future roadmap for this system?</div>
+  <div class="a-body">
+    <strong>Answer:</strong> 1. Two-way integration with <strong>Google Calendar API</strong> to automatically block the substitute professor's schedule upon approval. 2. A Progressive Web App (PWA) with real-time camera alignment cues to prevent lighting glare. 3. An intelligent substitute recommendation model that ranks available colleagues based on past substitution reciprocity and subject specialization.
+  </div>
+</div>
+
+<!-- SECTION 5: LIVE DEMO PLAYBOOK -->
+<h2>5. Step-by-Step Live Demo Playbook (3 Minutes)</h2>
+
+<div class="demo-step">
+  <div class="step-num">1</div>
+  <div class="step-content">
+    <div class="step-title">Faculty Portal Authentication & Independent Reset (45 sec)</div>
+    Open <span class="pill">http://localhost:5173</span>. Show the Credentials Login screen. Click <strong>"Forgot Password?"</strong>. Click the chip for <strong>Prof. Sandeep Suthar (SRS)</strong> &rarr; Click <strong>"Send OTP Code"</strong>. Point out the on-screen <strong>Demo OTP auto-fill badge</strong>. Enter a new password & submit. Log in with Sandeep's new password to demonstrate success, then show that Dr. Harshad Prajapati still logs in with `password123` (proving complete independence).
+  </div>
+</div>
+
+<div class="demo-step">
+  <div class="step-num">2</div>
+  <div class="step-content">
+    <div class="step-title">Form Ingestion & 5-Step Pipeline (45 sec)</div>
+    Navigate to <span class="pill">/upload</span>. Select a sample leave form image. Point out the 5-step animated progress indicators: <em>Image Preprocessing &rarr; Grid Detection &rarr; TrOCR Text Recognition &rarr; Fuzzy Matching &rarr; Timetable Verification</em>. Click <strong>Process Form</strong>.
+  </div>
+</div>
+
+<div class="demo-step">
+  <div class="step-num">3</div>
+  <div class="step-content">
+    <div class="step-title">Scanned Leave Review Desk & Clash Alert Cards (60 sec)</div>
+    On the Review Desk, show the extracted table rows. Point to the <strong>side-by-side cropped cell image snippets</strong> verifying OCR extraction against actual handwriting. Point out the <span class="badge-tag tag-green">VERIFIED</span> badges or <span class="badge-tag tag-red">CLASH ALERT</span> cards (e.g. self-substitution or substitute occupied in another lecture). Change a substitute dropdown live on screen & show instant clash resolution.
+  </div>
+</div>
+
+<div class="demo-step">
+  <div class="step-num">4</div>
+  <div class="step-content">
+    <div class="step-title">Notification Broker & Email Preview (30 sec)</div>
+    Show the automatically drafted <strong>Email Preview</strong> addressed to the substitute with exact room, time, and class details. Switch account to the substitute faculty & show the <strong>Notification Desk</strong> with live 1-click <strong>Accept / Acknowledge</strong>.
+  </div>
+</div>
+
+<div style="margin-top: 18px; padding: 10px 14px; background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 6px; text-align: center; font-size: 9.2pt; color: #065f46; font-weight: 700;">
+  🎓 Good Luck Het Patel & Riya Trivedi! You have built a complete, technically sound, production-grade project. Walk into your viva with full confidence!
+</div>
+
+</body>
+</html>
