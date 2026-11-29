@@ -129,6 +129,21 @@ class TimetableEntry(Base):
     )
 
 
+class FacultyCredential(Base):
+    __tablename__ = "faculty_credentials"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    faculty_email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    faculty_name: Mapped[str] = mapped_column(String(255), default="")
+    password: Mapped[str] = mapped_column(String(255), default="password123")
+    reset_otp: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    otp_created_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
 
 engine = create_engine(
     f"sqlite:///{DB_PATH.as_posix()}",
@@ -140,6 +155,22 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 def init_db() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
+    try:
+        from staff_master import STAFF_MASTER
+        with SessionLocal() as db:
+            for staff in STAFF_MASTER:
+                existing = db.query(FacultyCredential).filter(
+                    FacultyCredential.faculty_email == staff.email.strip().lower()
+                ).first()
+                if not existing:
+                    db.add(FacultyCredential(
+                        faculty_email=staff.email.strip().lower(),
+                        faculty_name=staff.name,
+                        password="password123",
+                    ))
+            db.commit()
+    except Exception as e:
+        print(f"init_db faculty credentials note: {e}")
 
 
 def get_db():

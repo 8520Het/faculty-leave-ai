@@ -149,6 +149,30 @@ export const api = {
     data.append("demo", demo ? "true" : "false");
     return request("/upload", { method: "POST", body: data });
   },
+  authLogin: (email, password) =>
+    request("/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    }),
+  authForgotPassword: (email) =>
+    request("/auth/forgot-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    }),
+  authVerifyOtp: (email, otp) =>
+    request("/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, otp }),
+    }),
+  authResetPassword: (email, otp, new_password) =>
+    request("/auth/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, otp, new_password }),
+    }),
 };
 
 export function fileUrl(formId, kind, row) {

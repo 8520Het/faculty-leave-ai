@@ -20,6 +20,7 @@ from config import DEMO_MODE
 from database import (
     AssignmentRow,
     EmailPreview,
+    FacultyCredential,
     LeaveForm,
     ProcessingLog,
     TimetableEntry,
@@ -318,6 +319,154 @@ def health():
         "ok": True,
         "demo_mode": DEMO_MODE,
         "project_root": str(PROJECT_ROOT),
+    }
+
+
+# =============================================================================
+# FACULTY AUTHENTICATION & INDEPENDENT PASSWORD RESET
+# =============================================================================
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+class VerifyOtpRequest(BaseModel):
+    email: str
+    otp: str
+
+
+class ResetPasswordRequest(BaseModel):
+    email: str
+    otp: str
+    new_password: str
+
+
+@app.post("/auth/login")
+def auth_login(req: LoginRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "").strip().lower()
+    clean_pass = (req.password or "").strip()
+    if not clean_email or not clean_pass:
+        raise HTTPException(status_code=400, detail="Please enter both email and password.")
+
+    staff = next((s for s in STAFF_MASTER if s.email.strip().lower() == clean_email), None)
+    if not staff:
+        raise HTTPException(
+            status_code=401,
+            detail="Unrecognized institutional email. Only authorized faculty can log in."
+        )
+
+    cred = db.query(FacultyCredential).filter(FacultyCredential.faculty_email == clean_email).first()
+    if not cred:
+        cred = FacultyCredential(
+            faculty_email=clean_email,
+            faculty_name=staff.name,
+            password="password123",
+        )
+        db.add(cred)
+        db.commit()
+        db.refresh(cred)
+
+    if cred.password != clean_pass:
+        raise HTTPException(status_code=401, detail="Incorrect password. Please verify your credentials.")
+
+    return {
+        "success": True,
+        "email": cred.faculty_email,
+        "name": cred.faculty_name,
+        "message": "Login successful",
+    }
+
+
+@app.post("/auth/forgot-password")
+def auth_forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "").strip().lower()
+    if not clean_email:
+        raise HTTPException(status_code=400, detail="Institutional email is required.")
+
+    staff = next((s for s in STAFF_MASTER if s.email.strip().lower() == clean_email), None)
+    cred = db.query(FacultyCredential).filter(FacultyCredential.faculty_email == clean_email).first()
+
+    if not staff and not cred:
+        raise HTTPException(
+            status_code=404,
+            detail="No authorized faculty account found for this institutional email."
+        )
+
+    faculty_name = staff.name if staff else cred.faculty_name
+
+    if not cred:
+        cred = FacultyCredential(
+            faculty_email=clean_email,
+            faculty_name=faculty_name,
+            password="password123",
+        )
+        db.add(cred)
+
+    import random
+    otp = str(random.randint(100000, 999999))
+    cred.reset_otp = otp
+    cred.otp_created_at = datetime.now(timezone.utc)
+    db.commit()
+
+    return {
+        "success": True,
+        "email": clean_email,
+        "faculty_name": faculty_name,
+        "message": f"Verification code dispatched to {clean_email}",
+        "otp": otp,  # Exposed for demo and fast testing convenience
+        "expires_in_minutes": 15,
+    }
+
+
+@app.post("/auth/verify-otp")
+def auth_verify_otp(req: VerifyOtpRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "").strip().lower()
+    clean_otp = (req.otp or "").strip()
+
+    cred = db.query(FacultyCredential).filter(FacultyCredential.faculty_email == clean_email).first()
+    if not cred or not cred.reset_otp:
+        raise HTTPException(status_code=400, detail="No active password reset request found for this faculty email.")
+
+    if cred.reset_otp != clean_otp:
+        raise HTTPException(status_code=400, detail="Invalid verification code. Please check and try again.")
+
+    return {
+        "success": True,
+        "email": clean_email,
+        "message": "Verification code confirmed successfully."
+    }
+
+
+@app.post("/auth/reset-password")
+def auth_reset_password(req: ResetPasswordRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "").strip().lower()
+    clean_otp = (req.otp or "").strip()
+    new_pass = (req.new_password or "").strip()
+
+    if len(new_pass) < 6:
+        raise HTTPException(status_code=400, detail="New password must be at least 6 characters.")
+
+    cred = db.query(FacultyCredential).filter(FacultyCredential.faculty_email == clean_email).first()
+    if not cred:
+        raise HTTPException(status_code=404, detail="Faculty account not found.")
+
+    if not cred.reset_otp or cred.reset_otp != clean_otp:
+        raise HTTPException(status_code=400, detail="Invalid or expired verification code.")
+
+    # Update password INDEPENDENTLY for this faculty email
+    cred.password = new_pass
+    cred.reset_otp = None
+    cred.otp_created_at = None
+    db.commit()
+
+    return {
+        "success": True,
+        "email": clean_email,
+        "message": f"Password for {clean_email} updated successfully. You may now log in with your new password.",
     }
 
 

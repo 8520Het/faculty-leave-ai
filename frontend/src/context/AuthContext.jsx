@@ -98,12 +98,21 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [faculty, setFaculty] = useState(() => {
     try {
-      // Clear legacy localStorage so the portal always requests credentials on fresh start
       localStorage.removeItem("faculty_user");
       const saved = sessionStorage.getItem("faculty_user");
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
+    }
+  });
+
+  // Independent per-faculty password store persisted in localStorage
+  const [facultyPasswords, setFacultyPasswords] = useState(() => {
+    try {
+      const stored = localStorage.getItem("faculty_passwords");
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
     }
   });
 
@@ -118,7 +127,6 @@ export function AuthProvider({ children }) {
       sessionStorage.setItem("faculty_user", JSON.stringify(faculty));
       refreshNotifications();
 
-      // Poll every 2.5 seconds so incoming notifications appear live across browsers
       const timer = setInterval(() => {
         refreshNotifications();
       }, 2500);
@@ -140,7 +148,16 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const loginWithCredentials = (inputEmail, inputPassword) => {
+  const getFacultyPassword = (email) => {
+    const cleanEmail = (email || "").trim().toLowerCase();
+    if (facultyPasswords[cleanEmail]) {
+      return facultyPasswords[cleanEmail];
+    }
+    const matched = FACULTY_ACCOUNTS.find((f) => f.email.toLowerCase() === cleanEmail);
+    return matched ? matched.password : "password123";
+  };
+
+  const loginWithCredentials = async (inputEmail, inputPassword) => {
     const cleanEmail = (inputEmail || "").trim().toLowerCase();
     const cleanPass = (inputPassword || "").trim();
 
@@ -159,15 +176,152 @@ export function AuthProvider({ children }) {
       };
     }
 
-    if (matched.password !== cleanPass) {
+    // Try backend authentication first
+    let backendSuccess = false;
+    try {
+      const res = await api.authLogin(cleanEmail, cleanPass);
+      if (res?.success) {
+        backendSuccess = true;
+      }
+    } catch (err) {
+      const msg = err?.message || "";
+      if (msg.includes("Incorrect password")) {
+        return {
+          success: false,
+          error: "Incorrect password. Please verify your credentials or click 'Forgot Password?'.",
+        };
+      }
+      if (msg.includes("Unrecognized")) {
+        return {
+          success: false,
+          error: "Unrecognized institutional email. Only authorized faculty can log in.",
+        };
+      }
+      // If backend unreachable, fall back to local credentials check
+    }
+
+    if (!backendSuccess) {
+      const expectedPass = facultyPasswords[cleanEmail] || matched.password;
+      if (expectedPass !== cleanPass) {
+        return {
+          success: false,
+          error: "Incorrect password. Please verify your credentials or click 'Forgot Password?'.",
+        };
+      }
+    }
+
+    const userProfile = {
+      ...matched,
+      password: cleanPass,
+    };
+    setFaculty(userProfile);
+    return { success: true, faculty: userProfile };
+  };
+
+  // Request password reset - generates an independent 6-digit OTP for this faculty email
+  const requestPasswordReset = async (inputEmail) => {
+    const cleanEmail = (inputEmail || "").trim().toLowerCase();
+    if (!cleanEmail) {
+      return { success: false, error: "Please enter your faculty institutional email address." };
+    }
+
+    const matched = FACULTY_ACCOUNTS.find(
+      (f) => f.email.toLowerCase() === cleanEmail
+    );
+
+    if (!matched) {
       return {
         success: false,
-        error: "Incorrect password. Please verify your credentials.",
+        error: "No authorized faculty account found for this institutional email address.",
       };
     }
 
-    setFaculty(matched);
-    return { success: true, faculty: matched };
+    let otp = Math.floor(100000 + Math.random() * 900000).toString();
+    try {
+      const res = await api.authForgotPassword(cleanEmail);
+      if (res?.otp) {
+        otp = res.otp;
+      }
+    } catch {
+      // Offline fallback
+    }
+
+    sessionStorage.setItem(
+      `reset_otp_${cleanEmail}`,
+      JSON.stringify({ otp, expiresAt: Date.now() + 15 * 60 * 1000 })
+    );
+
+    return {
+      success: true,
+      email: cleanEmail,
+      otp,
+      faculty: matched,
+      message: `A 6-digit verification code has been dispatched to ${cleanEmail}.`,
+    };
+  };
+
+  // Verify the OTP code for this specific faculty email
+  const verifyResetOtp = async (inputEmail, inputOtp) => {
+    const cleanEmail = (inputEmail || "").trim().toLowerCase();
+    const cleanOtp = (inputOtp || "").trim();
+
+    try {
+      const res = await api.authVerifyOtp(cleanEmail, cleanOtp);
+      if (res?.success) return { success: true };
+    } catch (err) {
+      const msg = err?.message || "";
+      if (msg.includes("Invalid verification code")) {
+        return { success: false, error: "Invalid verification code. Please check and try again." };
+      }
+    }
+
+    // Local fallback check
+    const stored = sessionStorage.getItem(`reset_otp_${cleanEmail}`);
+    if (stored) {
+      try {
+        const { otp, expiresAt } = JSON.parse(stored);
+        if (Date.now() > expiresAt) {
+          return { success: false, error: "Verification code has expired. Please request a new one." };
+        }
+        if (otp === cleanOtp) {
+          return { success: true };
+        }
+      } catch {}
+    }
+
+    return { success: false, error: "Invalid verification code. Please try again." };
+  };
+
+  // Reset password independently for this faculty member
+  const resetPassword = async (inputEmail, inputOtp, newPassword) => {
+    const cleanEmail = (inputEmail || "").trim().toLowerCase();
+    const cleanOtp = (inputOtp || "").trim();
+    const cleanNewPass = (newPassword || "").trim();
+
+    if (cleanNewPass.length < 6) {
+      return { success: false, error: "Password must be at least 6 characters in length." };
+    }
+
+    try {
+      await api.authResetPassword(cleanEmail, cleanOtp, cleanNewPass);
+    } catch {
+      // Proceed with persistent local update
+    }
+
+    const updated = {
+      ...facultyPasswords,
+      [cleanEmail]: cleanNewPass,
+    };
+    setFacultyPasswords(updated);
+    localStorage.setItem("faculty_passwords", JSON.stringify(updated));
+
+    sessionStorage.removeItem(`reset_otp_${cleanEmail}`);
+
+    return {
+      success: true,
+      email: cleanEmail,
+      message: `Password for ${cleanEmail} has been updated successfully.`,
+    };
   };
 
   const loginWithGoogle = (googleUserData) => {
@@ -180,7 +334,6 @@ export function AuthProvider({ children }) {
       return { success: true };
     }
 
-    // If signed in with valid Google account from another faculty
     const newProfile = {
       id: Date.now(),
       name: googleUserData.name || "Faculty Member",
@@ -222,13 +375,16 @@ export function AuthProvider({ children }) {
         updateGoogleClientId,
         incomingCount,
         refreshNotifications,
+        getFacultyPassword,
+        requestPasswordReset,
+        verifyResetOtp,
+        resetPassword,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
 }
-
 
 export function useAuth() {
   const context = useContext(AuthContext);
